@@ -69,8 +69,8 @@ h1{color:#ffe2a0;text-shadow:0 0 18px #ffb347}
   <div id="ver" hidden>
     <img id="tarjeta" alt="Tu invitación">
     <a class="btn sec" id="cal">Añadir a mi calendario</a>
-    <a class="btn" id="bajar">Descargar mi invitación (imagen)</a>
-    <p>Se guarda una foto de esta tarjeta en tus descargas. En iPhone, para tenerla en Fotos, mantén pulsada la imagen.</p>
+    <a class="btn" id="bajar">Guardar mi invitación</a>
+    <p>En el móvil, pulsa el botón y elige «Guardar imagen». Si no aparece, mantén pulsada la tarjeta.</p>
   </div>
   <button class="btn sec" onclick="dlg.close()">Cerrar</button>
 </dialog>
@@ -247,6 +247,18 @@ const ICS = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//cumple//ES", "BEGIN:VE
   "END:VEVENT", "END:VCALENDAR"].join("\r\n");
 $("cal").href = URL.createObjectURL(new Blob([ICS], { type: "text/calendar;charset=utf-8" }));
 $("cal").download = "cumple-eugenio.ics";
+
+/* En el móvil abre el menú de compartir, que permite guardar en Fotos */
+$("bajar").addEventListener("click", e => {
+  if (!matchMedia("(pointer: coarse)").matches || !navigator.canShare) return;
+  const bytes = Uint8Array.from(atob($("tarjeta").src.split(",")[1]), c => c.charCodeAt(0));
+  const foto = new File([bytes], $("bajar").download, { type: "image/png" });
+  if (!navigator.canShare({ files: [foto] })) return;
+  e.preventDefault();
+  navigator.share({ files: [foto] }).catch(err => {
+    if (err.name !== "AbortError") alert("Mantén pulsada la tarjeta y elige guardar la imagen.");
+  });
+});
 </script>
 </body>
 </html>
