@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El cumple de Eugenio</title>
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Nunito:wght@400;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:24px 16px;font-family:Nunito,sans-serif;color:#fff8e7;text-align:center;
+background:radial-gradient(#fff 1px,transparent 1.6px) 0 0/47px 53px,radial-gradient(#fff9 1px,transparent 1.5px) 20px 30px/71px 67px,#14284b}
+h1{font:400 clamp(2.1rem,9vw,3.6rem) 'Berkshire Swash',cursive;margin:8px 0}
+#puertas{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;max-width:720px;margin:24px auto}
+.hueco{aspect-ratio:3/4;perspective:700px;position:relative;background:#ffd878;border-radius:70px 70px 8px 8px;border:5px solid #e3b04b}
+.dentro{position:absolute;inset:0;display:grid;place-items:center;font-size:3.6rem}
+.puerta{position:absolute;inset:0;border:0;border-radius:64px 64px 4px 4px;background:#a8202f;color:#fff8e7;cursor:pointer;
+font:800 1.05rem Nunito,sans-serif;transform-origin:left;transition:transform 1.1s;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.hueco:nth-child(even) .puerta{background:#1f6b4a}
+.puerta span{font-size:2.2rem}
+.abierta .puerta{transform:rotateY(-110deg)}
+#son{display:block;margin-left:auto;background:none;color:#fff8e7;border:2px solid #e3b04b;border-radius:20px;padding:8px 14px;font:800 .9rem Nunito,sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+dialog{border:4px solid #e3b04b;border-radius:18px;background:#fff8e7;color:#14284b;width:min(92vw,380px);padding:20px;text-align:center}
+dialog::backdrop{background:#000a}
+input,.btn{font:800 1rem Nunito,sans-serif;width:100%;padding:12px;margin-top:10px;border-radius:10px;border:2px solid #14284b;display:block;text-decoration:none}
+.btn{background:#a8202f;color:#fff;border-color:#a8202f;cursor:pointer}
+.sec{background:none;color:#14284b;border-color:#14284b}
+#tarjeta{width:100%;border-radius:10px}
+@media(prefers-reduced-motion:reduce){.puerta{transition:none}}
+body{background:radial-gradient(#fff9 1px,transparent 1.8px) 0 0/53px 59px,radial-gradient(circle at 50% 0,#c4561f 0,#7a1620 38%,#2e080d 100%);background-attachment:fixed}
+h1{color:#ffe2a0;text-shadow:0 0 18px #ffb347}
+.puerta{box-shadow:inset 0 0 0 4px #e3b04b,inset 0 0 24px #0006}
+#son{position:fixed;top:10px;right:10px;z-index:30;background:#2e080d}
+.luces{margin-top:46px;font-size:1.1rem;letter-spacing:8px;white-space:nowrap;overflow:hidden;animation:luz 1.6s ease-in-out infinite alternate}
+.amigos{font-size:2.4rem;margin:6px 0}
+.cielo{overflow:hidden;font-size:2rem;white-space:nowrap}
+.cielo span{display:inline-block;animation:vuelo 11s linear infinite}
+#portada{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;background:radial-gradient(circle,#a3341f,#2e080d)}
+#portada[hidden]{display:none}
+#portada .btn{max-width:280px;background:#1f6b4a;border:3px solid #e3b04b}
+@keyframes luz{to{filter:brightness(1.6) drop-shadow(0 0 6px #ffd878)}}
+@keyframes vuelo{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.luces,.cielo span{animation:none}}
+</style>
+</head>
+<body>
+<div id="portada">
+  <div class="amigos" aria-hidden="true">🧝 🎅 🤶 🧝‍♂️</div>
+  <h1>¡Ho, ho, ho!</h1>
+  <p>Papá Noel y sus elfos te esperan.</p>
+  <button class="btn" type="button" onclick="portada.hidden=true">Entrar</button>
+  <div class="amigos" aria-hidden="true">🦌 🦌 🛷 🎁</div>
+</div>
+<button id="son" type="button">Parar música</button>
+<div class="luces" aria-hidden="true">🔴🟡🟢🔵🔴🟡🟢🔵🔴🟡🟢🔵🔴🟡🟢🔵🔴🟡🟢🔵</div>
+<div class="cielo" aria-hidden="true"><span>🦌🦌🦌🛷🎅✨</span></div>
+<h1>El cumple de Eugenio</h1>
+<p>Busca tu nombre y abre tu puerta.</p>
+<main id="puertas"></main>
+<div class="amigos" aria-hidden="true">⛄ 🧝 🎄 🎅 🎄 🧝‍♀️ 🦌</div>
+
+<dialog id="dlg">
+  <div id="pedir">
+    <h2 id="saludo"></h2>
+    <p id="preg"></p>
+    <div id="opc"></div>
+    <p id="error" role="alert"></p>
+  </div>
+  <div id="ver" hidden>
+    <img id="tarjeta" alt="Tu invitación">
+    <a class="btn sec" id="cal">Añadir a mi calendario</a>
+    <a class="btn" id="bajar">Descargar mi invitación (imagen)</a>
+    <p>Se guarda una foto de esta tarjeta en tus descargas. En iPhone, para tenerla en Fotos, mantén pulsada la imagen.</p>
+  </div>
+  <button class="btn sec" onclick="dlg.close()">Cerrar</button>
+</dialog>
+
+<script>
+/* ====== CAMBIA AQUÍ TUS DATOS ====== */
+const FIESTA = { fecha: "Domingo 27 de diciembre", hora: "A las 20:30", lugar: "En nuestra casa" };
+// edad es opcional y aproximada: solo decide el dibujo de la puerta cerrada
+const INVITADOS = [
+  { nombre: "Nachito", edad: 4 },
+  { nombre: "Claudia", edad: 8 },
+  { nombre: "Ari" },
+  { nombre: "Eli" },
+  { nombre: "Nacho", estilo: { icono: "🔔", arriba: "✨ 🎄 ⭐ 🎄 ✨" } },
+  { nombre: "María" },
+  { nombre: "Ana" },
+  { nombre: "Luis" },
+  { nombre: "Eugenio", estilo: { saludo: "¡Feliz cumpleaños, Eugenio!" } },
+  { nombre: "Pablo", estilo: { icono: "🎁", arriba: "✨ 🎄 ⭐ 🎄 ✨" } },
+  { nombre: "Anita" },
+  { nombre: "Silvia", estilo: { icono: "⭐", arriba: "✨ 🎄 ⭐ 🎄 ✨" } },
+  { nombre: "Papá" },
+  { nombre: "Mamá" }
+];
+// Para usar tu propia canción: sube el archivo junto a index.html y pon aquí su nombre, p. ej. "villancico.mp3"
+const MUSICA = "";
+/* =================================== */
+
+const TEMAS = [
+  { hasta: 5, icono: "🧸", extra: "🦌🍭⛄", color: "#1d6fa5", frase: "¡Ven a jugar con Rudolph y el muñeco de nieve!" },
+  { hasta: 12, icono: "⛄", extra: "🦌🍭🎁", color: "#1d6fa5", frase: "¡Ven a jugar con la nieve y los renos!" },
+  { hasta: 17, icono: "🛷", extra: "🎮🍫❄️", color: "#5b3a99", frase: "Prepárate: toca fiesta de invierno." },
+  { hasta: 35, icono: "🎉", extra: "🎄✨🥳", color: "#a8202f", frase: "Luces, música y jersey navideño." },
+  { hasta: 59, icono: "🎄", extra: "🍪🔔🎁", color: "#1f6b4a", frase: "Disfrutemos juntos al calor del árbol." },
+  { hasta: 200, icono: "🌟", extra: "🕯️🔔🍪", color: "#7a4a12", frase: "Una Navidad entrañable, contigo cerca." }
+];
+const ADORNOS = ["🎅","🧝","🦌","🤶","🛷","🎄"];
+const COLORES = ["#a8202f", "#1f6b4a", "#1d6fa5", "#5b3a99"];
+const tema = (e, i) => e === undefined
+  ? { icono: ADORNOS[i % ADORNOS.length], extra: "🍪🎄✨", color: COLORES[i % COLORES.length], frase: "Celebremos juntos esta Navidad." }
+  : TEMAS.find(t => e <= t.hasta);
+// Una pregunta por invitado, en el mismo orden. La PRIMERA respuesta es la correcta.
+const PREGUNTAS = [
+  ["¿Cuál es el muñeco de nieve?", "⛄", "🎄", "🎁"],
+  ["¿Cuál de estos es un Rey Mago?", "Melchor", "Herodes", "José"],
+  ["¿Dónde nació el Niño Jesús?", "En Belén", "En Nazaret", "En Roma"],
+  ["¿Cuántas uvas se toman en Nochevieja?", "12", "10", "24"],
+  ["¿Qué se pone en la punta del árbol?", "Una estrella", "Un calcetín", "Una zambomba"],
+  ["¿Dónde vive Papá Noel?", "En el Polo Norte", "En el desierto", "En la Luna"],
+  ["¿Qué noche llegan los Reyes Magos?", "La del 5 de enero", "La del 24 de diciembre", "La del 31 de diciembre"],
+  ["¿Cómo se llama el reno de la nariz roja?", "Rudolph", "Trueno", "Copito"],
+  ["¿Quién quiso robar la Navidad?", "El Grinch", "El Ratoncito Pérez", "El lobo"],
+  ["¿Qué regalos llevaron los Reyes Magos?", "Oro, incienso y mirra", "Plata, miel y pan", "Oro, seda y vino"],
+  ["¿Qué día es Nochebuena?", "24 de diciembre", "25 de diciembre", "31 de diciembre"],
+  ["¿En qué animales viajan los Reyes Magos?", "Camellos", "Renos", "Elefantes"],
+  ["¿Qué se cuelga en la chimenea en Navidad?", "Calcetines", "Paraguas", "Bañadores"],
+  ["¿Qué dulce es típico de Navidad?", "Turrón", "Gazpacho", "Paella"]
+];
+const $ = id => document.getElementById(id);
+const hechas = {};
+let actual;
+
+INVITADOS.forEach((p, i) => {
+  const d = document.createElement("div");
+  d.className = "hueco";
+  d.innerHTML = '<div class="dentro"></div><button class="puerta"><span></span><b></b></button>';
+  d.querySelector(".dentro").textContent = p.estilo?.icono || tema(p.edad, i).icono;
+  d.querySelector("span").textContent = p.estilo?.icono || tema(p.edad, i).icono;
+  d.querySelector("b").textContent = p.nombre;
+  d.onclick = () => {
+    actual = { p, d, i };
+    $("saludo").textContent = "Hola, " + p.nombre;
+    $("error").textContent = "";
+    preguntar(i);
+    $("pedir").hidden = !!hechas[i]; $("ver").hidden = !hechas[i];
+    if (hechas[i]) mostrar(hechas[i]);
+    $("dlg").showModal();
+  };
+  $("puertas").append(d);
+});
+
+
+function preguntar(i) {
+  const [q, buena, ...malas] = PREGUNTAS[i % PREGUNTAS.length];
+  $("preg").textContent = q;
+  $("opc").replaceChildren(...[buena, ...malas].sort(() => Math.random() - 0.5).map(r => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn sec"; b.textContent = r;
+    b.onclick = () => r === buena ? abrir() : $("error").textContent = "Casi… prueba otra vez.";
+    return b;
+  }));
+}
+
+async function abrir() {
+  const { p, d, i } = actual;
+  if (hechas[i]) return;
+  $("opc").replaceChildren();
+  const t = { ...tema(p.edad, i), ...p.estilo };
+  await Promise.race([document.fonts.load("60px 'Berkshire Swash'").catch(() => {}), new Promise(r => setTimeout(r, 1500))]);
+  hechas[i] = { url: dibujar(p.nombre, t), nombre: p.nombre };
+  d.querySelector(".dentro").textContent = t.icono;
+  $("dlg").close();
+  d.classList.add("abierta");
+  setTimeout(() => { $("pedir").hidden = true; $("ver").hidden = false; mostrar(hechas[i]); $("dlg").showModal(); }, 1300);
+};
+
+function mostrar(h) {
+  $("tarjeta").src = $("bajar").href = h.url;
+  $("bajar").download = "invitacion-" + h.nombre + ".png";
+}
+
+function dibujar(nombre, t) {
+  const c = document.createElement("canvas"); c.width = 1080; c.height = 1350;
+  const x = c.getContext("2d");
+  x.fillStyle = t.color; x.fillRect(0, 0, 1080, 1350);
+  const luz = x.createRadialGradient(540, 300, 50, 540, 500, 900);
+  luz.addColorStop(0, "#ffb34766"); luz.addColorStop(1, "#2e080d99");
+  x.fillStyle = luz; x.fillRect(0, 0, 1080, 1350);
+  x.fillStyle = "#fff6";
+  for (let i = 0; i < 130; i++) { x.beginPath(); x.arc((i * 397) % 1080, (i * 211) % 1350, 3 + i % 5, 0, 7); x.fill(); }
+  x.strokeStyle = "#e3b04b"; x.lineWidth = 14; x.strokeRect(45, 45, 990, 1260);
+  x.textAlign = "center"; x.fillStyle = "#fff8e7";
+  const txt = (s, y, px, titulo) => {
+    x.font = titulo ? px + "px 'Berkshire Swash', cursive" : "800 " + px + "px Nunito, sans-serif";
+    x.fillText(s, 540, y, 920);
+  };
+  txt(t.icono, 330, 220);
+  txt(t.saludo || "¡" + nombre + ", te espero!", 500, 76, true);
+  txt("Cumpleaños de Eugenio", 630, 90, true);
+  txt(t.frase, 720, 42);
+  txt("🎁 ¡Jugaremos al amigo invisible! 🎁", 805, 46);
+  txt(FIESTA.fecha, 890, 48);
+  txt(FIESTA.hora, 970, 48);
+  txt(FIESTA.lugar, 1050, 48);
+  txt(t.arriba || "⛄ 🎅 🤶 🧝 🦌", 150, 90);
+  txt(t.extra, 1210, 100);
+  return c.toDataURL("image/png");
+}
+
+/* Música: Jingle Bells (dominio público) generado por el navegador */
+const NOTAS = { C: 523.25, D: 587.33, E: 659.25, F: 698.46, G: 783.99 };
+const INICIO = "E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 ";
+const MELODIA = (INICIO + "E1 D1 D1 E1 D2 G2 " + INICIO + "G1 G1 F1 D1 C4").split(" ");
+let ctx, pista, sonando = false;
+function vuelta() {
+  let t = ctx.currentTime + 0.1;
+  for (const n of MELODIA) {
+    const dur = Number(n.slice(1)) * 0.27, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "triangle"; o.frequency.value = NOTAS[n[0]];
+    g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur); t += dur;
+  }
+  setTimeout(vuelta, (t - ctx.currentTime + 0.6) * 1000);
+}
+function musica(si) {
+  sonando = si;
+  $("son").textContent = si ? "Parar música" : "Poner música";
+  if (MUSICA) {
+    pista = pista || Object.assign(new Audio(MUSICA), { loop: true, volume: 0.4 });
+    si ? pista.play().catch(() => musica(false)) : pista.pause();
+  } else if (!ctx) {
+    if (si) { ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); vuelta(); }
+  } else si ? ctx.resume() : ctx.suspend();
+}
+$("son").onclick = e => { e.stopPropagation(); primera = false; musica(!sonando); };
+let primera = true;
+document.addEventListener("click", () => { if (primera) { primera = false; musica(true); } });
+
+/* Evento para el calendario de iPhone o Android */
+const ICS = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//cumple//ES", "BEGIN:VEVENT",
+  "UID:cumple-eugenio-2026", "DTSTAMP:20261213T000000Z", "DTSTART:20261227T203000", "DTEND:20261227T235900",
+  "SUMMARY:Cumpleaños de Eugenio 🎄", "LOCATION:En nuestra casa", "DESCRIPTION:¡Jugaremos al amigo invisible!",
+  "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Mañana es el cumpleaños de Eugenio", "END:VALARM",
+  "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+$("cal").href = URL.createObjectURL(new Blob([ICS], { type: "text/calendar;charset=utf-8" }));
+$("cal").download = "cumple-eugenio.ics";
+</script>
+</body>
+</html>
