@@ -108,7 +108,7 @@ const INVITADOS = [
   { nombre: "Mamá" }
 ];
 // Para usar tu propia canción: sube el archivo junto a index.html y pon aquí su nombre, p. ej. "villancico.mp3"
-const MUSICA = "";
+const MUSICA = "villancico.mp3"; // si no está el archivo, suena Jingle Bells generado
 /* =================================== */
 
 const TEMAS = [
@@ -237,7 +237,7 @@ function dibujar(nombre, t) {
 const NOTAS = { C: 523.25, D: 587.33, E: 659.25, F: 698.46, G: 783.99 };
 const INICIO = "E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 ";
 const MELODIA = (INICIO + "E1 D1 D1 E1 D2 G2 " + INICIO + "G1 G1 F1 D1 C4").split(" ");
-let ctx, pista, sonando = false;
+let ctx, pista, sonando = false, usarMp3 = !!MUSICA, enBucle = false;
 function vuelta() {
   let t = ctx.currentTime + 0.1;
   for (const n of MELODIA) {
@@ -251,12 +251,20 @@ function vuelta() {
 function musica(si) {
   sonando = si;
   $("son").textContent = si ? "Parar música" : "Poner música";
-  if (MUSICA) {
+  // Se crea durante el toque para que el iPhone permita el sonido de reserva
+  if (si && !ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); }
+  if (usarMp3) {
     pista = pista || Object.assign(new Audio(MUSICA), { loop: true, volume: 0.4 });
-    si ? pista.play().catch(() => musica(false)) : pista.pause();
-  } else if (!ctx) {
-    if (si) { ctx = new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); vuelta(); }
-  } else si ? ctx.resume() : ctx.suspend();
+    if (!si) return pista.pause();
+    pista.play().catch(err => {
+      if (err.name === "NotAllowedError") return musica(false);
+      if (err.name === "AbortError") return;
+      usarMp3 = false; if (sonando) musica(true);
+    });
+  } else if (si) {
+    ctx.resume();
+    if (!enBucle) { enBucle = true; vuelta(); }
+  } else if (ctx) ctx.suspend();
 }
 $("son").onclick = e => { e.stopPropagation(); primera = false; musica(!sonando); };
 let primera = true;
