@@ -10,12 +10,12 @@
 :root{--oro:#e8c37a;--crema:#fff6e3;--vino:#5a0f1c;--pino:#12432f;--noche:#0b1a30}
 body{margin:0;min-height:100vh;padding:24px 16px 60px;font-family:Nunito,sans-serif;color:var(--crema);text-align:center;background:radial-gradient(circle at 50% -5%,#b9572a 0,#6a1520 30%,#2a0a18 62%,var(--noche) 100%) fixed}
 body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:25;background-image:radial-gradient(3px 3px at 20px 30px,#fff,#fff0),radial-gradient(2px 2px at 90px 110px,#fffc,#fff0),radial-gradient(2.5px 2.5px at 150px 60px,#fffd,#fff0);background-size:190px 170px;opacity:.55;animation:nieve 14s linear infinite}
-body::after{background-size:130px 230px;opacity:.3;animation-duration:26s}
+body::after{background-size:130px 230px;opacity:.3;animation:nieve2 26s linear infinite}
 h1{font:400 clamp(2.4rem,11vw,4.2rem)/1.1 'Berkshire Swash',cursive;margin:10px 0;color:#ffe3a6;text-shadow:0 2px 0 #7a1620,0 0 24px #ffb34799}
 .luces{display:flex;justify-content:space-between;margin:44px -16px 8px;border-top:2px solid #2f6b47}
-.luces i{width:11px;height:17px;border-radius:50%;background:#ffd36b;box-shadow:0 0 12px 3px currentColor;color:#ffd36b;animation:luz 1.4s ease-in-out infinite alternate}
-.luces i:nth-child(3n){background:#ff6b5e;color:#ff6b5e;animation-delay:.5s}
-.luces i:nth-child(3n+1){background:#7fe0a0;color:#7fe0a0;animation-delay:.9s}
+.luces i{width:11px;height:17px;border-radius:50%;background:currentColor;box-shadow:0 0 12px 3px currentColor;color:#ffd36b;animation:luz 1.4s ease-in-out infinite alternate}
+.luces i:nth-child(3n){color:#ff6b5e;animation-delay:.5s}
+.luces i:nth-child(3n+1){color:#7fe0a0;animation-delay:.9s}
 #puertas{counter-reset:dia;display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px;max-width:760px;margin:28px auto}
 .hueco{counter-increment:dia;aspect-ratio:3/4;perspective:800px;position:relative;border-radius:80px 80px 10px 10px;background:radial-gradient(circle,#fff3c4,#f0a93c);border:3px solid var(--oro);outline:1px solid #e8c37a88;outline-offset:4px;box-shadow:0 12px 26px #0008}
 .dentro{position:absolute;inset:0;display:grid;place-items:center;font-size:4rem}
@@ -24,6 +24,7 @@ h1{font:400 clamp(2.4rem,11vw,4.2rem)/1.1 'Berkshire Swash',cursive;margin:10px 
 .puerta::before{content:counter(dia);position:absolute;bottom:14px;font:800 .8rem Nunito,sans-serif;color:var(--oro)}
 .puerta::after{content:"";position:absolute;right:12px;top:58%;width:10px;height:10px;border-radius:50%;background:var(--oro);box-shadow:0 0 8px var(--oro)}
 .puerta span{font-size:2rem;width:78px;height:78px;display:grid;place-items:center;border-radius:50%;border:9px double #3f9a63;background:#0003;box-shadow:0 0 0 2px #1f5c3a,0 6px 10px #0006}
+.abierta{animation:brillo 1.4s ease-out}
 .abierta .puerta{transform:rotateY(-112deg)}
 .amigos{font-size:2.4rem;margin:8px 0;filter:drop-shadow(0 4px 6px #0007)}
 .cielo{overflow:hidden;font-size:1.8rem;white-space:nowrap}
@@ -35,22 +36,30 @@ dialog{border:3px solid var(--oro);border-radius:90px 90px 18px 18px;background:
 dialog::backdrop{background:#0b1a30dd}
 .btn{display:block;width:100%;margin-top:10px;padding:13px;border-radius:40px;border:2px solid var(--oro);background:linear-gradient(#b32434,var(--vino));color:var(--crema);font:800 1rem Nunito,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 10px #0004}
 .sec{background:#fff;color:#3c0b17}
-#portada .btn{max-width:260px;background:linear-gradient(#247354,var(--pino));font-size:1.15rem}
+.verde,#portada .btn{background:linear-gradient(#247354,var(--pino))}
+#portada .btn{max-width:260px;font-size:1.15rem}
 #tarjeta{width:100%;border-radius:12px;box-shadow:0 6px 18px #0006}
+#felicitar{max-width:340px;margin:24px auto;padding:16px;font-size:1.15rem;animation:latido 2s ease-in-out infinite}
+#felis{background:radial-gradient(circle at 50% 0,#247354,var(--pino) 45%,#071f16);color:var(--crema);box-shadow:0 0 0 6px var(--vino),0 0 50px #ffd36b88}
+#felis h2{font:400 2.1rem/1.15 'Berkshire Swash',cursive;color:#ffe3a6;margin:6px 0}
+#felis .luces{margin:0 0 14px}
+.papel{background:repeating-linear-gradient(var(--crema) 0 31px,#d9b98a 31px 32px);border:8px solid transparent;border-image:repeating-linear-gradient(45deg,#b32434 0 10px,#fff 10px 20px,#247354 20px 30px,#fff 30px 40px) 8;color:#3c0b17}
+.papel input,.papel textarea{display:block;width:100%;border:0;background:transparent;color:inherit;font:800 1rem/32px Nunito,sans-serif;padding:0 10px}
+.papel textarea{height:160px;resize:none}
+.ideas button{font-size:1.5rem;background:none;border:0;cursor:pointer;padding:6px}
 #son{position:fixed;top:10px;right:10px;z-index:30;background:#2a0a18cc;color:var(--crema);border:1px solid var(--oro);border-radius:30px;padding:8px 14px;font:800 .85rem Nunito,sans-serif;cursor:pointer}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
-@keyframes luz{to{opacity:.45}}
-@keyframes nieve{to{transform:translateY(170px)}}
-body::after{animation-name:nieve2}
-@keyframes nieve2{to{transform:translateY(230px)}}
-@keyframes vuelo{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
-@media(prefers-reduced-motion:reduce){*,body::before,body::after{animation:none!important;transition:none!important}}
-#pueblo{display:block;width:calc(100% + 32px);max-width:900px;margin:20px auto -60px;transform:translateX(0);margin-left:max(-16px,calc(50% - 450px))}
+#pueblo{display:block;width:calc(100% + 32px);max-width:900px;margin:20px 0 -60px max(-16px,calc(50% - 450px))}
 .v{fill:#ffd36b;filter:drop-shadow(0 0 4px #ffb347)}
 .chispa{position:absolute;left:50%;top:50%;z-index:5;pointer-events:none;font-style:normal;font-size:1.6rem;color:#ffe08a;text-shadow:0 0 10px #ffb347;opacity:0;animation:chispa 1.2s ease-out forwards}
-.abierta{animation:brillo 1.4s ease-out}
+@keyframes luz{to{opacity:.45}}
+@keyframes nieve{to{transform:translateY(170px)}}
+@keyframes nieve2{to{transform:translateY(230px)}}
+@keyframes vuelo{from{transform:translateX(100vw)}to{transform:translateX(-100%)}}
+@keyframes latido{50%{transform:scale(1.04)}}
 @keyframes chispa{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.4)}}
 @keyframes brillo{35%{box-shadow:0 0 45px 14px #ffd36b}}
+@media(prefers-reduced-motion:reduce){*,body::before,body::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -67,11 +76,13 @@ body::after{animation-name:nieve2}
 <h1>El cumple de Eugenio</h1>
 <p>Busca tu nombre y abre tu puerta.</p>
 <main id="puertas"></main>
+<button class="btn verde" id="felicitar" type="button">💌 Felicitar a Eugenio</button>
 <div class="amigos" aria-hidden="true">⛄ 🧝 🎄 🎅 🎄 🧝‍♀️ 🦌</div>
 
-<svg id="pueblo" viewBox="0 0 400 220" aria-hidden="true"><circle cx="325" cy="48" r="30" fill="#ffe9b0"/><circle cx="314" cy="40" r="6" fill="#f0d68e"/><path d="M0 150Q100 95 210 140T400 125V220H0Z" fill="#b9cbe4"/><path fill="#12432f" d="M32 95l22 34h-10l20 34h-64l20 -34h-10z"/><rect x="62" y="135" width="52" height="45" fill="#8d2130"/><path d="M54 138L88.0 103L122 138Z" fill="#fff6e3"/><rect class="v" x="70.56" y="149" width="12" height="14" rx="2"/><rect class="v" x="93.44" y="149" width="12" height="14" rx="2"/><rect x="135" y="125" width="44" height="55" fill="#247354"/><path d="M127 128L157.0 93L187 128Z" fill="#fff6e3"/><rect class="v" x="141.32" y="139" width="12" height="14" rx="2"/><rect class="v" x="160.68" y="139" width="12" height="14" rx="2"/><rect x="205" y="100" width="30" height="80" fill="#6a1520"/><path d="M199 102L220 52L241 102Z" fill="#fff6e3"/><circle class="v" cx="220" cy="125" r="8"/><rect x="262" y="138" width="58" height="42" fill="#8d2130"/><path d="M254 141L291.0 106L328 141Z" fill="#fff6e3"/><rect class="v" x="272.24" y="152" width="12" height="14" rx="2"/><rect class="v" x="297.76" y="152" width="12" height="14" rx="2"/><path fill="#12432f" d="M350 93.0l24.200000000000003 37.400000000000006h-11.0l22.0 37.400000000000006h-70.4l22.0 -37.400000000000006h-11.0z"/><path fill="#12432f" d="M376 131.0l15.399999999999999 23.799999999999997h-7.0l14.0 23.799999999999997h-44.8l14.0 -23.799999999999997h-7.0z"/><path d="M0 182Q120 158 230 180T400 172V220H0Z" fill="#fff6e3"/></svg>
+<svg id="pueblo" viewBox="0 0 400 220" aria-hidden="true"><circle cx="325" cy="48" r="30" fill="#ffe9b0"/><circle cx="314" cy="40" r="6" fill="#f0d68e"/><path d="M0 150Q100 95 210 140T400 125V220H0Z" fill="#b9cbe4"/><path fill="#12432f" d="M32 95l22 34h-10l20 34h-64l20 -34h-10z"/><rect x="62" y="135" width="52" height="45" fill="#8d2130"/><path d="M54 138L88 103L122 138Z" fill="#fff6e3"/><rect class="v" x="70" y="149" width="12" height="14" rx="2"/><rect class="v" x="93" y="149" width="12" height="14" rx="2"/><rect x="135" y="125" width="44" height="55" fill="#247354"/><path d="M127 128L157 93L187 128Z" fill="#fff6e3"/><rect class="v" x="141" y="139" width="12" height="14" rx="2"/><rect class="v" x="161" y="139" width="12" height="14" rx="2"/><rect x="205" y="100" width="30" height="80" fill="#6a1520"/><path d="M199 102L220 52L241 102Z" fill="#fff6e3"/><circle class="v" cx="220" cy="125" r="8"/><rect x="262" y="138" width="58" height="42" fill="#8d2130"/><path d="M254 141L291 106L328 141Z" fill="#fff6e3"/><rect class="v" x="272" y="152" width="12" height="14" rx="2"/><rect class="v" x="298" y="152" width="12" height="14" rx="2"/><path fill="#12432f" d="M350 93l24 37h-11l22 38h-70l22 -38h-11z"/><path fill="#12432f" d="M376 131l15 24h-7l14 24h-45l14 -24h-7z"/><path d="M0 182Q120 158 230 180T400 172V220H0Z" fill="#fff6e3"/></svg>
 
 <dialog id="dlg">
+  <div id="estado"></div>
   <div id="pedir">
     <h2 id="saludo"></h2>
     <p id="preg"></p>
@@ -84,40 +95,57 @@ body::after{animation-name:nieve2}
     <a class="btn" id="bajar">Guardar mi invitación</a>
     <p>En el móvil, pulsa el botón y elige «Guardar imagen». Si no aparece, mantén pulsada la tarjeta.</p>
   </div>
-  <button class="btn sec" onclick="dlg.close()">Cerrar</button>
+  <button class="btn sec" type="button" onclick="dlg.close()">Cerrar</button>
+</dialog>
+
+<dialog id="felis">
+  <div class="luces" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="amigos" aria-hidden="true">🎅🎂🤶</div>
+  <div id="pronto">
+    <h2>Todavía no…</h2>
+    <p>Las felicitaciones solo están disponibles el día 27 de diciembre. ¡Los elfos guardan el sobre hasta entonces! 🧝✉️</p>
+  </div>
+  <div id="escribir" hidden>
+    <h2>¡Feliz cumpleaños, Eugenio!</h2>
+    <div class="papel">
+      <input id="de" placeholder="De parte de…" aria-label="Tu nombre" maxlength="30">
+      <textarea id="texto" placeholder="Escribe aquí tu mensaje…" aria-label="Tu mensaje" maxlength="500"></textarea>
+    </div>
+    <div class="ideas"><button type="button">🎄</button><button type="button">🎂</button><button type="button">🎁</button><button type="button">🥂</button><button type="button">❤️</button><button type="button">⭐</button></div>
+    <button class="btn" id="enviar" type="button">Enviar mi felicitación 🎁</button>
+    <p id="aviso" role="alert"></p>
+  </div>
+  <button class="btn sec" type="button" onclick="felis.close()">Cerrar</button>
 </dialog>
 
 <script>
 /* ====== CAMBIA AQUÍ TUS DATOS ====== */
+const MI_WHATSAPP = ""; // tu número con 34 y sin espacios, p. ej. "34600111222"
 const FIESTA = { fecha: "Domingo 27 de diciembre", hora: "A las 20:30", lugar: "En nuestra casa" };
-// edad es opcional y aproximada: solo decide el dibujo de la puerta cerrada
+const nav = "✨ 🎄 ⭐ 🎄 ✨";
 const INVITADOS = [
   { nombre: "Nachito", edad: 4 },
   { nombre: "Claudia", edad: 8 },
   { nombre: "Ari" },
   { nombre: "Eli" },
-  { nombre: "Nacho", estilo: { icono: "🔔", arriba: "✨ 🎄 ⭐ 🎄 ✨" } },
+  { nombre: "Nacho", estilo: { icono: "🔔", arriba: nav } },
   { nombre: "María" },
   { nombre: "Ana" },
   { nombre: "Luis" },
   { nombre: "Eugenio", estilo: { saludo: "¡Feliz cumpleaños, Eugenio!" } },
-  { nombre: "Pablo", estilo: { icono: "🎁", arriba: "✨ 🎄 ⭐ 🎄 ✨" } },
+  { nombre: "Pablo", estilo: { icono: "🎁", arriba: nav } },
   { nombre: "Anita" },
-  { nombre: "Silvia", estilo: { icono: "⭐", arriba: "✨ 🎄 ⭐ 🎄 ✨" } },
+  { nombre: "Silvia", estilo: { icono: "⭐", arriba: nav } },
   { nombre: "Papá" },
-  { nombre: "Mamá" }
+  { nombre: "Mamá" },
+  { nombre: "Sergi" }
 ];
-// Para usar tu propia canción: sube el archivo junto a index.html y pon aquí su nombre, p. ej. "villancico.mp3"
 const MUSICA = "villancico.mp3"; // si no está el archivo, suena Jingle Bells generado
 /* =================================== */
 
 const TEMAS = [
   { hasta: 5, icono: "🧸", extra: "🦌🍭⛄", color: "#1d6fa5", frase: "¡Ven a jugar con Rudolph y el muñeco de nieve!" },
-  { hasta: 12, icono: "⛄", extra: "🦌🍭🎁", color: "#1d6fa5", frase: "¡Ven a jugar con la nieve y los renos!" },
-  { hasta: 17, icono: "🛷", extra: "🎮🍫❄️", color: "#5b3a99", frase: "Prepárate: toca fiesta de invierno." },
-  { hasta: 35, icono: "🎉", extra: "🎄✨🥳", color: "#a8202f", frase: "Luces, música y jersey navideño." },
-  { hasta: 59, icono: "🎄", extra: "🍪🔔🎁", color: "#1f6b4a", frase: "Disfrutemos juntos al calor del árbol." },
-  { hasta: 200, icono: "🌟", extra: "🕯️🔔🍪", color: "#7a4a12", frase: "Una Navidad entrañable, contigo cerca." }
+  { hasta: 12, icono: "⛄", extra: "🦌🍭🎁", color: "#1d6fa5", frase: "¡Ven a jugar con la nieve y los renos!" }
 ];
 const ADORNOS = ["🎅","🧝","🦌","🤶","🛷","🎄"];
 const COLORES = ["#a8202f", "#1f6b4a", "#1d6fa5", "#5b3a99"];
@@ -139,18 +167,48 @@ const PREGUNTAS = [
   ["¿Qué día es Nochebuena?", "24 de diciembre", "25 de diciembre", "31 de diciembre"],
   ["¿En qué animales viajan los Reyes Magos?", "Camellos", "Renos", "Elefantes"],
   ["¿Qué se cuelga en la chimenea en Navidad?", "Calcetines", "Paraguas", "Bañadores"],
-  ["¿Qué dulce es típico de Navidad?", "Turrón", "Gazpacho", "Paella"]
+  ["¿Qué dulce es típico de Navidad?", "Turrón", "Gazpacho", "Paella"],
+  ["¿Qué se canta en Navidad?", "Villancicos", "Sevillanas", "Nanas"]
 ];
 const $ = id => document.getElementById(id);
 const hechas = {};
 let actual;
 
+/* Confirmación de asistencia (se recuerda en cada móvil) */
+const leer = n => { try { return localStorage.getItem("cumple26-" + n); } catch { return null; } };
+const poner = (n, v) => { try { localStorage.setItem("cumple26-" + n, v); } catch {} };
+const whatsapp = m => "https://wa.me/" + MI_WHATSAPP + "?text=" + encodeURIComponent(m);
+
+function boton(texto, valor, mensaje) {
+  const a = document.createElement("a"), n = actual.p.nombre;
+  a.className = valor === "si" ? "btn verde" : "btn";
+  a.textContent = texto; a.target = "_blank"; a.href = whatsapp(mensaje);
+  a.onclick = () => { poner(n, valor); setTimeout(pintar, 300); };
+  return a;
+}
+
+function pintar() {
+  const n = actual.p.nombre, e = leer(n), info = document.createElement("p");
+  const si = "Soy " + n + " y confirmo que voy al cumple 🎄";
+  const no = "Soy " + n + " y al final no puedo ir al cumple 😢";
+  $("estado").replaceChildren(info);
+  if (e === "si") {
+    info.textContent = "✅ Ya has confirmado que vienes.";
+    $("estado").append(boton("Volver a enviar confirmación", "si", si), boton("Cancelar asistencia", "no", no));
+  } else if (e === "no") {
+    info.textContent = "❌ Has dicho que no puedes venir.";
+    $("estado").append(boton("Al final sí voy", "si", si));
+  } else if (!$("ver").hidden) {
+    info.textContent = "¿Vienes a la fiesta?";
+    $("estado").append(boton("Sí, voy", "si", si), boton("No puedo", "no", no));
+  }
+}
+
 INVITADOS.forEach((p, i) => {
   const d = document.createElement("div");
   d.className = "hueco";
   d.innerHTML = '<div class="dentro"></div><button class="puerta"><span></span><b></b></button>';
-  d.querySelector(".dentro").textContent = p.estilo?.icono || tema(p.edad, i).icono;
-  d.querySelector("span").textContent = p.estilo?.icono || tema(p.edad, i).icono;
+  d.querySelector(".dentro").textContent = d.querySelector("span").textContent = p.estilo?.icono || tema(p.edad, i).icono;
   d.querySelector("b").textContent = p.nombre;
   d.onclick = () => {
     actual = { p, d, i };
@@ -159,11 +217,11 @@ INVITADOS.forEach((p, i) => {
     preguntar(i);
     $("pedir").hidden = !!hechas[i]; $("ver").hidden = !hechas[i];
     if (hechas[i]) mostrar(hechas[i]);
+    pintar();
     $("dlg").showModal();
   };
   $("puertas").append(d);
 });
-
 
 function preguntar(i) {
   const [q, buena, ...malas] = PREGUNTAS[i % PREGUNTAS.length];
@@ -183,12 +241,14 @@ async function abrir() {
   const t = { ...tema(p.edad, i), ...p.estilo };
   await Promise.race([document.fonts.load("60px 'Berkshire Swash'").catch(() => {}), new Promise(r => setTimeout(r, 1500))]);
   hechas[i] = { url: dibujar(p.nombre, t), nombre: p.nombre };
-  d.querySelector(".dentro").textContent = t.icono;
   $("dlg").close();
   d.classList.add("abierta");
   destello(d);
-  setTimeout(() => { $("pedir").hidden = true; $("ver").hidden = false; mostrar(hechas[i]); $("dlg").showModal(); }, 1300);
-};
+  setTimeout(() => {
+    actual = { p, d, i };
+    $("pedir").hidden = true; $("ver").hidden = false; mostrar(hechas[i]); pintar(); $("dlg").showModal();
+  }, 1300);
+}
 
 function mostrar(h) {
   $("tarjeta").src = $("bajar").href = h.url;
@@ -205,12 +265,12 @@ function dibujar(nombre, t) {
   x.fillStyle = "#fff6";
   for (let i = 0; i < 130; i++) { x.beginPath(); x.arc((i * 397) % 1080, (i * 211) % 1350, 3 + i % 5, 0, 7); x.fill(); }
   x.strokeStyle = "#e3b04b"; x.lineWidth = 14; x.strokeRect(45, 45, 990, 1260);
-  x.textAlign = "center"; x.fillStyle = "#fff8e7";
+  x.textAlign = "center";
   const txt = (s, y, px, titulo) => {
     x.font = titulo ? px + "px 'Berkshire Swash', cursive" : "800 " + px + "px Nunito, sans-serif";
     x.fillText(s, 540, y, 920);
   };
-  const disco = (cx, cy, r, c) => { x.fillStyle = c; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); };
+  const disco = (cx, cy, r, color) => { x.fillStyle = color; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill(); };
   x.lineWidth = 3; x.strokeRect(68, 68, 944, 1214);
   x.beginPath(); x.moveTo(68, 70); x.quadraticCurveTo(540, 150, 1012, 70); x.strokeStyle = "#2f6b47"; x.lineWidth = 6; x.stroke();
   for (let i = 1; i < 12; i++) { const k = i / 12; disco(68 + 944 * k, 70 + 160 * k * (1 - k) + 10, 11, ["#ffd36b", "#ff6b5e", "#7fe0a0"][i % 3]); }
@@ -232,6 +292,21 @@ function dibujar(nombre, t) {
   txt(t.extra, 1210, 100);
   return c.toDataURL("image/png");
 }
+
+/* Felicitaciones: solo el 27 de diciembre de 2026 */
+$("felicitar").onclick = () => {
+  const esHoy = new Date().toDateString() === new Date(2026, 11, 27).toDateString();
+  $("pronto").hidden = esHoy; $("escribir").hidden = !esHoy;
+  $("aviso").textContent = "";
+  $("felis").showModal();
+};
+document.querySelectorAll(".ideas button").forEach(b => b.onclick = () => $("texto").value += b.textContent);
+$("enviar").onclick = () => {
+  const de = $("de").value.trim(), texto = $("texto").value.trim();
+  if (!de || !texto) return $("aviso").textContent = "Pon tu nombre y tu mensaje.";
+  $("aviso").textContent = "Ahora pulsa enviar en WhatsApp.";
+  window.open(whatsapp("🎄🎂 ¡Feliz cumpleaños, Eugenio! 🎂🎄\n\n" + texto + "\n\nDe parte de " + de + " 🎁"), "_blank");
+};
 
 /* Música: Jingle Bells (dominio público) generado por el navegador */
 const NOTAS = { C: 523.25, D: 587.33, E: 659.25, F: 698.46, G: 783.99 };
@@ -266,8 +341,8 @@ function musica(si) {
     if (!enBucle) { enBucle = true; vuelta(); }
   } else if (ctx) ctx.suspend();
 }
-$("son").onclick = e => { e.stopPropagation(); primera = false; musica(!sonando); };
 let primera = true;
+$("son").onclick = e => { e.stopPropagation(); primera = false; musica(!sonando); };
 document.addEventListener("click", () => { if (primera) { primera = false; musica(true); } });
 
 /* Evento para el calendario de iPhone o Android */
