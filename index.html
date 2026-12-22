@@ -121,6 +121,7 @@ dialog::backdrop{background:#0b1a30dd}
 <script>
 /* ====== CAMBIA AQUÍ TUS DATOS ====== */
 const MI_WHATSAPP = "34644496846"; // tu número con 34 y sin espacios, p. ej. "34600111222"
+const DRIVE_URL = "https://script.google.com/macros/s/AKfycbyzel_kD1oNZ2MGK7m6yrz0gt1NFtOkqm1e1cSE2hElNASV0jIxr-hBU0e5V4dek1Hj/exec"; // pega aquí la URL de Apps Script (termina en /exec)
 const FIESTA = { fecha: "Domingo 27 de diciembre", hora: "A las 20:30", lugar: "En nuestra casa" };
 const nav = "✨ 🎄 ⭐ 🎄 ✨";
 const INVITADOS = [
@@ -301,11 +302,89 @@ $("felicitar").onclick = () => {
   $("felis").showModal();
 };
 document.querySelectorAll(".ideas button").forEach(b => b.onclick = () => $("texto").value += b.textContent);
-$("enviar").onclick = () => {
+/* Felicitación decorada en PDF */
+function tarjetaFelicitacion(de, texto) {
+  const c = document.createElement("canvas"), x = c.getContext("2d");
+  c.width = 1080; c.height = 1528;
+  const f = x.createLinearGradient(0, 0, 0, 1528);
+  f.addColorStop(0, "#8d2130"); f.addColorStop(1, "#0b1a30");
+  x.fillStyle = f; x.fillRect(0, 0, 1080, 1528);
+  x.strokeStyle = "#e8c37a"; x.lineWidth = 6; x.strokeRect(36, 36, 1008, 1456);
+  x.lineWidth = 2; x.strokeRect(54, 54, 972, 1420);
+  x.textAlign = "center"; x.fillStyle = "#ffe3a6";
+  x.font = "90px sans-serif"; x.fillText("🎅 🎂 🤶", 540, 190);
+  x.font = "84px 'Berkshire Swash', cursive";
+  x.fillText("¡Feliz cumpleaños,", 540, 320); x.fillText("Eugenio!", 540, 420);
+  x.fillStyle = "#fff6e3"; x.fillRect(110, 480, 860, 800);
+
+  // Ajusta el tamaño de letra hasta que el mensaje quepa
+  let px = 52, lineas;
+  do {
+    x.font = "800 " + px + "px Nunito, sans-serif";
+    lineas = [];
+    for (const parrafo of texto.split("\n")) {
+      let linea = "";
+      for (const palabra of parrafo.split(" ")) {
+        const prueba = linea ? linea + " " + palabra : palabra;
+        if (x.measureText(prueba).width <= 760) { linea = prueba; continue; }
+        if (linea) lineas.push(linea);
+        linea = "";
+        for (const letra of palabra) {
+          if (x.measureText(linea + letra).width > 760) { lineas.push(linea); linea = ""; }
+          linea += letra;
+        }
+      }
+      lineas.push(linea);
+    }
+    px -= 2;
+  } while (lineas.length * (px + 2) * 1.35 > 720 && px > 16);
+  const alto = (px + 2) * 1.35;
+  x.fillStyle = "#3c0b17";
+  lineas.forEach((l, i) => x.fillText(l, 540, 880 - (lineas.length - 1) * alto / 2 + i * alto, 760));
+
+  x.fillStyle = "#ffe3a6"; x.font = "54px 'Berkshire Swash', cursive";
+  x.fillText("De parte de " + de, 540, 1360, 900);
+  x.font = "50px sans-serif"; x.fillText("⛄ 🎄 🎁 🎄 🦌", 540, 1440);
+  return c;
+}
+
+/* PDF de una página A4 con la tarjeta como imagen */
+function pdfDe(c) {
+  const jpg = atob(c.toDataURL("image/jpeg", 0.92).split(",")[1]);
+  const dibujo = "q 595 0 0 842 0 0 cm /I Do Q";
+  const objs = [
+    "<</Type/Catalog/Pages 2 0 R>>",
+    "<</Type/Pages/Kids[3 0 R]/Count 1>>",
+    "<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>",
+    "<</Type/XObject/Subtype/Image/Width " + c.width + "/Height " + c.height + "/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length " + jpg.length + ">>\nstream\n" + jpg + "\nendstream",
+    "<</Length " + dibujo.length + ">>\nstream\n" + dibujo + "\nendstream"
+  ];
+  let pdf = "%PDF-1.4\n";
+  const pos = objs.map((o, i) => { const p = pdf.length; pdf += (i + 1) + " 0 obj\n" + o + "\nendobj\n"; return p; });
+  const xref = pdf.length;
+  pdf += "xref\n0 6\n0000000000 65535 f \n" + pos.map(p => String(p).padStart(10, "0") + " 00000 n \n").join("") +
+    "trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n" + xref + "\n%%EOF";
+  return Uint8Array.from(pdf, ch => ch.charCodeAt(0));
+}
+
+$("enviar").onclick = async () => {
   const de = $("de").value.trim(), texto = $("texto").value.trim();
   if (!de || !texto) return $("aviso").textContent = "Pon tu nombre y tu mensaje.";
-  $("aviso").textContent = "Ahora pulsa enviar en WhatsApp.";
-  window.open(whatsapp("🎄🎂 ¡Feliz cumpleaños, Eugenio! 🎂🎄\n\n" + texto + "\n\nDe parte de " + de + " 🎁"), "_blank");
+  if (!DRIVE_URL) return $("aviso").textContent = "Falta configurar el envío.";
+  const bytes = pdfDe(tarjetaFelicitacion(de, texto));
+  let binario = "";
+  for (let i = 0; i < bytes.length; i += 8192) binario += String.fromCharCode(...bytes.subarray(i, i + 8192));
+  $("enviar").disabled = true;
+  $("aviso").textContent = "Los elfos están llevando tu sobre… 🧝✉️";
+  try {
+    const r = await fetch(DRIVE_URL, { method: "POST", body: JSON.stringify({ de, pdf: btoa(binario) }) });
+    if (!(await r.json()).ok) throw new Error("rechazado");
+    $("aviso").textContent = "¡Felicitación entregada! 🎉";
+    $("texto").value = "";
+  } catch {
+    $("aviso").textContent = "No se pudo enviar. Revisa la conexión e inténtalo otra vez.";
+  }
+  $("enviar").disabled = false;
 };
 
 /* Música: Jingle Bells (dominio público) generado por el navegador */
