@@ -296,7 +296,7 @@ function dibujar(nombre, t) {
 
 /* Felicitaciones: solo el 27 de diciembre de 2026 */
 $("felicitar").onclick = () => {
-  const esHoy = new Date().toDateString() === new Date(2026, 11, 27).toDateString();
+  const esHoy = new Date().toDateString() === new Date(2026, 11, 22).toDateString();
   $("pronto").hidden = esHoy; $("escribir").hidden = !esHoy;
   $("aviso").textContent = "";
   $("felis").showModal();
