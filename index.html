@@ -63,7 +63,8 @@ dialog::backdrop{background:#0b1a30dd}
 </style>
 <script>
 /* Si el móvil muestra una copia antigua, carga la versión nueva */
-(async () => {
+async function comprobarVersion() {
+  if (document.querySelector("dialog[open]")) return; // no borra un mensaje a medio escribir
   try {
     const url = location.href.split("#")[0];
     const r = await fetch(url, { method: "HEAD", cache: "no-store" });
@@ -74,7 +75,10 @@ dialog::backdrop{background:#0b1a30dd}
     await fetch(url, { cache: "reload" });
     location.reload();
   } catch {}
-})();
+}
+comprobarVersion();
+addEventListener("pageshow", e => { if (e.persisted) comprobarVersion(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) comprobarVersion(); });
 </script>
 </head>
 <body>
@@ -136,6 +140,7 @@ dialog::backdrop{background:#0b1a30dd}
 <script>
 /* ====== CAMBIA AQUÍ TUS DATOS ====== */
 const MI_WHATSAPP = "34644496846"; // tu número con 34 y sin espacios, p. ej. "34600111222"
+const FELICITAR = { dia: 27, mes: 12, anio: 2026 }; // mes normal: 12 = diciembre
 const DRIVE_URL = "https://script.google.com/macros/s/AKfycbyzel_kD1oNZ2MGK7m6yrz0gt1NFtOkqm1e1cSE2hElNASV0jIxr-hBU0e5V4dek1Hj/exec"; // pega aquí la URL de Apps Script (termina en /exec)
 const FIESTA = { fecha: "Domingo 27 de diciembre", hora: "A las 20:30", lugar: "En nuestra casa" };
 const nav = "✨ 🎄 ⭐ 🎄 ✨";
@@ -311,7 +316,8 @@ function dibujar(nombre, t) {
 
 /* Felicitaciones: solo el 27 de diciembre de 2026 */
 $("felicitar").onclick = () => {
-  const esHoy = new Date().toDateString() === new Date(2026, 12, 22).toDateString();
+  const esHoy = new Date().toDateString() === new Date(FELICITAR.anio, FELICITAR.mes - 1, FELICITAR.dia).toDateString()
+    || new URLSearchParams(location.search).has("prueba"); // para probar: añade ?prueba a la dirección
   $("pronto").hidden = esHoy; $("escribir").hidden = !esHoy;
   $("aviso").textContent = "";
   $("felis").showModal();
