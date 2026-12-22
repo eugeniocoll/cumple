@@ -61,6 +61,21 @@ dialog::backdrop{background:#0b1a30dd}
 @keyframes brillo{35%{box-shadow:0 0 45px 14px #ffd36b}}
 @media(prefers-reduced-motion:reduce){*,body::before,body::after{animation:none!important;transition:none!important}}
 </style>
+<script>
+/* Si el móvil muestra una copia antigua, carga la versión nueva */
+(async () => {
+  try {
+    const url = location.href.split("#")[0];
+    const r = await fetch(url, { method: "HEAD", cache: "no-store" });
+    const nueva = Date.parse(r.headers.get("last-modified"));
+    if (!r.ok || !(nueva - Date.parse(document.lastModified) > 2000)) return;
+    if (sessionStorage.getItem("recargada") === String(nueva)) return;
+    sessionStorage.setItem("recargada", nueva);
+    await fetch(url, { cache: "reload" });
+    location.reload();
+  } catch {}
+})();
+</script>
 </head>
 <body>
 <div id="portada">
@@ -296,7 +311,7 @@ function dibujar(nombre, t) {
 
 /* Felicitaciones: solo el 27 de diciembre de 2026 */
 $("felicitar").onclick = () => {
-  const esHoy = new Date().toDateString() === new Date(2026, 12, 22).toDateString();
+  const esHoy = new Date().toDateString() === new Date(2026, 11, 27).toDateString();
   $("pronto").hidden = esHoy; $("escribir").hidden = !esHoy;
   $("aviso").textContent = "";
   $("felis").showModal();
